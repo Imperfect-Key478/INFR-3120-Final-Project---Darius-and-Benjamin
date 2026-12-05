@@ -14,7 +14,11 @@ router.get('/aboutus', function(req, res, next) {
 
 // Contact
 router.get('/contact', function(req, res, next) {
-    res.render('contact', { title: 'Contact Us' });
+    res.render('contact', {
+        title: 'Contact Us',
+        successMessage: null,
+        errorMessage: null
+    });
 });
 
 // New Account page
