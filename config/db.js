@@ -30,4 +30,8 @@ function getDB() {
     return db;
 }
 
-module.exports = { connectDB, getDB };
+function getClient() {
+    return client;
+}
+
+module.exports = { connectDB, getDB, getClient };
