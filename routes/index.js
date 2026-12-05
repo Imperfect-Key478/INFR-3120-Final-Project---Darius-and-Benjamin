@@ -8,12 +8,12 @@ router.get('/', function(req, res, next) {
 });
 
 // About Us
-router.get('/aboutus', function(req, res, next) {
+router.get('views/pages/aboutus', function(req, res, next) {
     res.render('aboutus', { title: 'About Us' });
 });
 
 // Contact
-router.get('/contact', function(req, res, next) {
+router.get('views/pages/contact', function(req, res, next) {
     res.render('contact', {
         title: 'Contact Us',
         successMessage: null,
@@ -22,7 +22,7 @@ router.get('/contact', function(req, res, next) {
 });
 
 // Submit Contact Form
-router.post('/contact', async function(req, res, next) {
+router.post('views/pages/contact', async function(req, res, next) {
     try {
         const { name, recipient, subject, message } = req.body;
 
@@ -75,12 +75,12 @@ router.post('/contact', async function(req, res, next) {
 });
 
 // New Account page
-router.get('/newaccount', function(req, res, next) {
+router.get('views/pages/newaccount', function(req, res, next) {
     res.render('newaccount', { title: 'New Account' });
 });
 
 // Create Account
-router.post('/newaccount', async function(req, res, next) {
+router.post('views/pages/newaccount', async function(req, res, next) {
     try {
         const account = {
             accountName: req.body.accountName,
@@ -91,14 +91,14 @@ router.post('/newaccount', async function(req, res, next) {
 
         await req.db.collection('accounts').insertOne(account);
 
-        res.redirect('/viewaccount');
+        res.redirect('views/pages/viewaccount');
     } catch (error) {
         next(error);
     }
 });
 
 // View Accounts
-router.get('/viewaccount', async function(req, res, next) {
+router.get('views/pages/viewaccount', async function(req, res, next) {
     try {
         const accounts = await req.db.collection('accounts')
             .find({})
@@ -114,7 +114,7 @@ router.get('/viewaccount', async function(req, res, next) {
 });
 
 // Edit Account Page
-router.get('/editaccount/:id', async function(req, res, next) {
+router.get('views/pages/editaccount/:id', async function(req, res, next) {
     try {
         if (!ObjectId.isValid(req.params.id)) {
             return res.status(400).send('Invalid account ID');
@@ -138,7 +138,7 @@ router.get('/editaccount/:id', async function(req, res, next) {
 });
 
 // Update Account
-router.post('/editaccount/:id', async function(req, res, next) {
+router.post('views/pages/editaccount/:id', async function(req, res, next) {
     try {
         if (!ObjectId.isValid(req.params.id)) {
             return res.status(400).send('Invalid account ID');
@@ -155,14 +155,14 @@ router.post('/editaccount/:id', async function(req, res, next) {
             { $set: updatedAccount }
         );
 
-        res.redirect('/viewaccount');
+        res.redirect('views/pages/viewaccount');
     } catch (error) {
         next(error);
     }
 });
 
 // Delete Account
-router.post('/deleteaccount/:id', async function(req, res, next) {
+router.post('views/pages/deleteaccount/:id', async function(req, res, next) {
     try {
         if (!ObjectId.isValid(req.params.id)) {
             return res.status(400).send('Invalid account ID');
@@ -172,7 +172,7 @@ router.post('/deleteaccount/:id', async function(req, res, next) {
             _id: new ObjectId(req.params.id)
         });
 
-        res.redirect('/viewaccount');
+        res.redirect('views/pages/viewaccount');
     } catch (error) {
         next(error);
     }
