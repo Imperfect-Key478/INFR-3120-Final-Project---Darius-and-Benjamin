@@ -21,6 +21,59 @@ router.get('/contact', function(req, res, next) {
     });
 });
 
+// Submit Contact Form
+router.post('/contact', async function(req, res, next) {
+    try {
+        const { name, recipient, subject, message } = req.body;
+
+        // Validate required fields
+        if (!name || !recipient || !subject || !message) {
+            return res.status(400).render('contact', {
+                title: 'Contact Us',
+                successMessage: null,
+                errorMessage: 'Please complete all fields.'
+            });
+        }
+
+        // Validate recipient
+        const allowedRecipients = {
+            darius: 'darius.dogaru@ontariotechu.net',
+            benjamin: 'benjamin.hedington@ontariotechu.net'
+        };
+
+        if (!Object.prototype.hasOwnProperty.call(allowedRecipients, recipient)) {
+            return res.status(400).render('contact', {
+                title: 'Contact Us',
+                successMessage: null,
+                errorMessage: 'Invalid recipient selected.'
+            });
+        }
+
+        // Validate field lengths
+        if (
+            name.trim().length > 100 ||
+            subject.trim().length > 150 ||
+            message.trim().length > 5000
+        ) {
+            return res.status(400).render('contact', {
+                title: 'Contact Us',
+                successMessage: null,
+                errorMessage: 'One or more fields exceed the allowed length.'
+            });
+        }
+
+        // Temporary response until Gmail OAuth integration is completed
+        return res.render('contact', {
+            title: 'Contact Us',
+            successMessage: 'Your contact form submission was received. Email sending is not enabled yet.',
+            errorMessage: null
+        });
+
+    } catch (error) {
+        next(error);
+    }
+});
+
 // New Account page
 router.get('/newaccount', function(req, res, next) {
     res.render('newaccount', { title: 'New Account' });
