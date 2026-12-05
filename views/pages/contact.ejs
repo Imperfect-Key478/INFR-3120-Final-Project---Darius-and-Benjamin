@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -7,30 +8,91 @@
 </head>
 <body>
 
-    <header class="site-header">
-        <div class="header-brand">
-            <img src="/images/db_logo.png" alt="DB Financial Services Logo" class="site-logo">
+  <header class="site-header">
+    <div class="header-brand">
+        <img src="/images/db_logo.png" alt="DB Financial Services Logo" class="site-logo">
 
-            <div class="header-title">
-                DB Financial Services
-            </div>
+        <div class="header-title">
+            DB Financial Services
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <a href="/">Home</a>
+        <a href="/aboutus">About Us</a>
+        <a href="/contact">Contact</a>
+        <a href="/newaccount">New Account</a>
+        <a href="/viewaccount">View Accounts</a>
+    </nav>
+  </header>
+
+  <main class="contact-container">
+
+    <h1>Contact Us</h1>
+
+    <p>
+        Have a question or need assistance?
+        Send us a message using the form below.
+    </p>
+
+    <% if (isAuthenticated) { %>
+
+      <form action="/contact" method="POST" class="contact-form">
+
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            required
+          >
         </div>
 
-        <nav class="main-nav">
-            <a href="/">Home</a>
-            <a href="/contact">Contact</a>
-        </nav>
-    </header>
+        <div class="form-group">
+          <label for="email">Your Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+          >
+        </div>
 
-    <main class="contact-content">
-        <h1>Contact Us</h1>
-        <p>
-            Welcome to DB Financial Services.
-            We are here to help you with your financial needs.
-        </p>
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input
+            type="text"
+            id="subject"
+            name="subject"
+            required
+          >
+        </div>
 
-        <a href="/">Return to Home</a>
-    </main>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="6"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit">Send Message</button>
+
+      </form>
+
+    <% } else { %>
+
+      <div class="login-required">
+        <p>You must be logged in to contact us.</p>
+        <a href="/login">Log In</a>
+      </div>
+
+    <% } %>
+
+  </main>
 
 </body>
 </html>
