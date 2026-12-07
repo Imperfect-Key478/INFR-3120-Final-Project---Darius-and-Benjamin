@@ -26,8 +26,11 @@ router.get('/aboutus', function(req, res, next) {
     });
 });
 
-// All routes below this point require authentication
-router.use(requireLogin);
+// Only these routes require authentication
+router.use(
+    ['/contact', '/newaccount', '/viewaccount', '/editaccount'],
+    requireLogin
+);
 
 // Contact - Protected
 router.get('/contact', function(req, res, next) {
