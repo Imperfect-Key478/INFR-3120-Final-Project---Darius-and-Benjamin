@@ -3,21 +3,33 @@ var express = require('express');
 var router = express.Router();
 const { ObjectId } = require('mongodb');
 
-// Home page
+// Authentication middleware
+function requireLogin(req, res, next) {
+    if (req.session && req.session.userId) {
+        return next();
+    }
+
+    res.redirect('/users/login');
+}
+
+// Home page - Public
 router.get('/', function(req, res, next) {
     res.render('pages/index', {
         title: 'DB Financial Services'
     });
 });
 
-// About Us
+// About Us - Public
 router.get('/aboutus', function(req, res, next) {
     res.render('pages/aboutus', {
         title: 'About Us'
     });
 });
 
-// Contact
+// All routes below this point require authentication
+router.use(requireLogin);
+
+// Contact - Protected
 router.get('/contact', function(req, res, next) {
     res.render('pages/contact', {
         title: 'Contact Us',
@@ -26,7 +38,7 @@ router.get('/contact', function(req, res, next) {
     });
 });
 
-// Submit Contact Form
+// Submit Contact Form - Protected
 router.post('/contact', async function(req, res, next) {
     try {
         const { name, recipient, subject, message } = req.body;
@@ -84,14 +96,14 @@ router.post('/contact', async function(req, res, next) {
     }
 });
 
-// New Account page
+// New Account page - Protected
 router.get('/newaccount', function(req, res, next) {
     res.render('pages/newaccount', {
         title: 'New Account'
     });
 });
 
-// Create Account
+// Create Account - Protected
 router.post('/newaccount', async function(req, res, next) {
     try {
         const account = {
@@ -109,7 +121,7 @@ router.post('/newaccount', async function(req, res, next) {
     }
 });
 
-// View Accounts
+// View Accounts - Protected
 router.get('/viewaccount', async function(req, res, next) {
     try {
         const accounts = await req.db.collection('accounts')
@@ -125,7 +137,7 @@ router.get('/viewaccount', async function(req, res, next) {
     }
 });
 
-// Edit Account Page
+// Edit Account Page - Protected
 router.get('/editaccount/:id', async function(req, res, next) {
     try {
         if (!ObjectId.isValid(req.params.id)) {
@@ -149,7 +161,7 @@ router.get('/editaccount/:id', async function(req, res, next) {
     }
 });
 
-// Update Account
+// Update Account - Protected
 router.post('/editaccount/:id', async function(req, res, next) {
     try {
         if (!ObjectId.isValid(req.params.id)) {
@@ -173,7 +185,7 @@ router.post('/editaccount/:id', async function(req, res, next) {
     }
 });
 
-// Delete Account
+// Delete Account - Protected
 router.post('/deleteaccount/:id', async function(req, res, next) {
     try {
         if (!ObjectId.isValid(req.params.id)) {
